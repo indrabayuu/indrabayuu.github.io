@@ -52,6 +52,7 @@ layout: default
     <section id="home-projects">
       <div class="home-section-head">
         <h2>Projects</h2>
+        <span class="rule"></span>
         <a href="{{ '/projects/' | relative_url }}">View all <i class="fas fa-arrow-right"></i></a>
       </div>
       <div class="project-grid">
@@ -60,7 +61,7 @@ layout: default
         {% endfor %}
       </div>
     </section>
-    <div class="home-divider"><h2>Posts</h2></div>
+    <div class="home-section-head posts-head"><h2>Latest posts</h2><span class="rule"></span></div>
   {% endif %}
 {% endif %}
 
