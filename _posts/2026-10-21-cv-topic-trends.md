@@ -1,7 +1,7 @@
 ---
 title: Ten years of computer vision research, read with BERTopic and an LLM
 description: Topic modeling on 21,000 CVPR, ICCV and WACV papers from 2013 to 2023, with Gemini turning keyword lists into readable topic names
-date: 2026-05-26 16:31:09 +0700
+date: 2026-10-21 09:18:52 +0700
 categories: [Research]
 tags: [nlp,bertopic,lda,llm,gemini,computer-vision,topic-modeling]
 media_subpath: /assets/post/cv-topic-trends

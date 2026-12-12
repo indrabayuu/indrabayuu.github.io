@@ -1,7 +1,7 @@
 ---
 title: Predicting review sentiment from citation functions
 description: Can a paper's citations predict whether a reviewer will praise its replicability or criticize its clarity? Results from 7 review aspects on ICLR papers
-date: 2026-10-21 09:18:52 +0700
+date: 2026-05-26 16:31:09 +0700
 categories: [Research]
 tags: [nlp,xgboost,peer-review,sentiment-analysis,citation-function,iclr]
 media_subpath: /assets/post/review-aspect-sentiment
