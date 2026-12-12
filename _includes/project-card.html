@@ -1,0 +1,20 @@
+{% assign p = include.project %}
+<a class="project-card card-wrapper card" href="{{ p.url | relative_url }}">
+  <div class="project-cover"{% if p.image %} style="background-image:url('{{ p.image | relative_url }}')"{% endif %}></div>
+  <div class="project-body">
+    <div class="mb-2">
+      <span class="section-pill section-project">Project</span>
+      {% if p.status %}<span class="status-pill status-{{ p.status | slugify }}">{{ p.status }}</span>{% endif %}
+    </div>
+    <h2 class="project-title">{{ p.title }}</h2>
+    {% if p.pitch %}<p class="project-pitch">{{ p.pitch }}</p>{% endif %}
+    {% if p.highlights %}
+      <ul class="project-highlights">
+        {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if p.stack %}
+      <div class="post-meta">{% for s in p.stack %}<span class="topic-chip static">{{ s }}</span>{% endfor %}</div>
+    {% endif %}
+  </div>
+</a>

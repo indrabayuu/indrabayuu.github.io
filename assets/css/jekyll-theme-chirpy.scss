@@ -98,7 +98,7 @@ $slim-sidebar-large: 220px;
     padding-right: 0.75rem;
 
     a.nav-link i {
-      margin-right: 0.9rem;
+      margin-right: 0.7rem;
     }
   }
 
@@ -216,9 +216,23 @@ $slim-sidebar-large: 220px;
   border-radius: 0.75rem;
   color: inherit;
   text-decoration: none;
-  transition: opacity 0.2s;
+  position: relative;
 
-  &:hover { opacity: 0.92; }
+  /* same hover overlay as Chirpy's post cards */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--card-hover-bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease-in-out;
+  }
+
+  &:hover::before {
+    opacity: 0.3;
+  }
 }
 
 .project-cover {
@@ -266,5 +280,73 @@ $slim-sidebar-large: 220px;
 @media (max-width: 767px) {
   #section-page .post-preview > .col-md-5 img {
     border-radius: 0.625rem 0.625rem 0 0;
+  }
+}
+
+/* ---------- Sidebar icon tiles (white, rounded) ---------- */
+#sidebar ul li.nav-item a.nav-link {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+
+  i {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.85rem;
+    opacity: 1;
+    border-radius: 0.65rem;
+    background: var(--card-bg);
+    color: var(--text-muted-color);
+    box-shadow: 0 0 0 1px var(--sidebar-border-color), 0 1px 3px rgb(0 0 0 / 6%);
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  &:hover i {
+    transform: translateY(-1px);
+  }
+}
+
+#sidebar ul li.nav-item a.nav-link[href$='/articles/'] i { color: var(--pill-article); }
+#sidebar ul li.nav-item a.nav-link[href$='/research/'] i { color: var(--pill-research); }
+#sidebar ul li.nav-item a.nav-link[href$='/projects/'] i { color: var(--pill-project); }
+
+#sidebar ul li.nav-item.active a.nav-link i,
+#sidebar ul li.nav-item.active a.nav-link[href] i {
+  background: var(--link-color);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ---------- Home: projects strip ---------- */
+#home-projects {
+  margin-top: 2rem;
+
+  .home-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.9rem;
+
+    h2 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    a {
+      font-size: 0.85rem;
+      color: var(--text-muted-color);
+      border-bottom: 0;
+
+      &:hover { color: var(--link-color); }
+    }
+  }
+
+  .project-cover { height: 110px; }
+  .project-highlights { display: none; }
+
+  + #post-list {
+    margin-top: 1.5rem;
   }
 }

@@ -46,6 +46,23 @@ layout: default
   {% endfor %}
 {% endif %}
 
+{% if paginator.page == 1 %}
+  {% assign home_projects = site.projects | sort: 'order' | slice: 0, 2 %}
+  {% if home_projects.size > 0 %}
+    <section id="home-projects">
+      <div class="home-section-head">
+        <h2>Projects</h2>
+        <a href="{{ '/projects/' | relative_url }}">View all <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="project-grid">
+        {% for p in home_projects %}
+          {% include project-card.html project=p %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endif %}
+
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
     {% include post-card.html post=post lang=lang %}
