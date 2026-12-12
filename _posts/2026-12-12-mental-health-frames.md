@@ -42,14 +42,34 @@ Two examples from the dataset: "Jangan remehkan mental health issue" ("Do not un
 ## Method
 
 ```mermaid
-flowchart TB
-    raw[("29,068 tweets<br/>2020-2023")] -->|random sample| lab["3,828 hand-labeled"]
-    lab --> pre[Preprocessing]
-    lab -->|GPT-4 paraphrase| aug[Augmented data]
-    pre --> s1["Stage 1<br/>Others vs. rest"]
-    pre --> s2["Stage 2<br/>7 frames"]
-    aug --> s3["Stage 3<br/>7 frames + augmented"]
-    pre --> tm["Topic detection<br/>LDA / LSI / HDP"]
+flowchart LR
+    raw[("29,068 raw tweets")] -->|random selection| unl[("3,828 tweets<br/>unlabeled")]
+    frames["Frames (Pavlova & Berkers, 2020):<br/>Accessibility and Funding · Awareness · Classification ·<br/>Feelings and Problematization · Service · Stigma · Youth<br/>+ Others"] -.-> lab
+    unl --> lab["Manual labeling<br/>3,828 tweets labeled"]
+    lab --> pre[Data preprocessing]
+    lab -->|paraphrase each tweet| gpt[GPT-4] --> aug[Augmented data]
+
+    pre --> topic
+    pre --> s1
+    pre --> s2
+    aug --> s3
+
+    subgraph topic ["Topic detection (paper only)"]
+        direction TB
+        t1[LDA]
+        t2[LSI]
+        t3[HDP]
+    end
+    topic --> kw[Keyword analysis]
+
+    subgraph cls ["Classification"]
+        direction TB
+        s1["Stage 1<br/>Others vs. non-Others"]
+        s2["Stage 2<br/>7 frames"]
+        s3["Stage 3<br/>7 frames + augmented data"]
+    end
+    tech["BoW / TF-IDF / n-grams<br/>FastText / GloVe / BPE<br/>BERT"] -.-> cls
+    cls --> eval[Performance evaluation]
 ```
 
 ### Data

@@ -29,15 +29,25 @@ So the task here is to predict the positive or negative sentiment of each review
 ## Method
 
 ```mermaid
-flowchart TB
-    p[("5,156 ICLR papers<br/>2017-2020")] --> f["Citation function<br/>features"]
-    r[("Peer reviews")] --> a["Aspect sentiment<br/>from reviews"]
-    f --> d[("Dataset per aspect")]
+flowchart LR
+    p[("5,156 papers<br/>ICLR 2017-2020")] --> f["Citation functions and<br/>predictors extraction"]
+    r[("5,156 peer review results<br/>(text and sentiment)")] --> a["Aspect sentiment extraction<br/>from review text"]
+    f --> d[("Final dataset for predicting<br/>review aspect sentiment")]
     a --> d
-    d --> m1["1. XGBoost + Chi-square"]
-    d --> m2["2. + oversampling"]
-    d --> m3["3. + hyperparameter tuning"]
-    m1 & m2 & m3 --> ev[Accuracy and top features]
+    d --> train[("Training data")]
+    d --> test[("Testing data")]
+
+    subgraph xgb ["XGBoost settings"]
+        direction TB
+        m1["1. Original data + Chi-square"]
+        m2["2. + Oversampling"]
+        m3["3. + Hyperparameter tuning"]
+    end
+
+    train --> ml[ML algorithm] --> model[ML model]
+    xgb -.-> ml
+    test --> model
+    model --> ev["Performance evaluation<br/>Accuracy and top-feature analysis"]
 ```
 
 ### Data

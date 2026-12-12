@@ -9,7 +9,6 @@ image:
   path: /thumbnail.jpg
   alt: An aurora seen from the International Space Station
 comments: true
-mermaid: true
 ---
 
 ## Introduction
@@ -31,18 +30,8 @@ A list like "object, model, method, approach, dataset" does not tell a reader an
 
 ## Method
 
-```mermaid
-flowchart TB
-    d[("21,146 papers<br/>CVPR, ICCV, WACV<br/>2013-2023")] --> pre[Preprocessing]
-    pre --> t[Titles]
-    pre --> a[Abstracts]
-    t & a --> bt["BERTopic<br/>(Cohere embeddings)"]
-    t & a --> lda[LDA]
-    bt --> kw[Topic keywords]
-    lda --> kw
-    kw --> llm["Gemini<br/>topic labels"]
-    kw --> ev["Evaluation<br/>coherence + human judgment"]
-```
+![Architecture of the research trend detection system](architecture.png)
+_Titles and abstracts from CVPR, ICCV and WACV are preprocessed, then run through BERTopic (with Cohere embeddings) and LDA for topic analysis. Gemini refines the resulting keywords into topic labels afterwards._
 
 ### Data
 

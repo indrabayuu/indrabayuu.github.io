@@ -27,18 +27,24 @@ There is plenty of work on citation count prediction, mostly using metadata, alt
 ## Method
 
 ```mermaid
-flowchart TB
-    iclr[("ICLR 2017-2020<br/>5,156 papers")] -->|accepted only| acc[("1,722 papers")]
-    ss[Semantic Scholar API] -->|citations after 1 year| tgt[Target]
+flowchart LR
+    iclr[("ICLR 2017-2020<br/>5,156 papers")] -->|keep accepted only| acc[("1,722 accepted papers")]
+    ss[Semantic Scholar API] -->|citations 1 year after publication| tgt["Target: citation count"]
     acc --> tgt
-    acc --> cs["Citing sentence features<br/>20"]
-    acc --> rs["Regular sentence features<br/>20"]
-    acc --> rf["Reference features<br/>24"]
-    cs & rs & rf --> comb["Combination<br/>64"]
-    tgt --> grp["Scale 1-10, then group<br/>low 1-3, medium 4-6, high 7+"]
-    comb --> grp
-    grp --> reg["Regression per group<br/>XGBoost"]
-    grp --> clf["Classification<br/>XGBoost + oversampling"]
+
+    acc --> cs["Citing sentence features<br/>(20: BERT labels by citation function)"]
+    acc --> rs["Regular sentence features<br/>(20: same labels, non-citing text)"]
+    acc --> rf["Reference-based features<br/>(24: venue / type counts of references)"]
+    cs & rs & rf --> comb["Combination<br/>(64 features)"]
+
+    tgt --> norm["Normalize to scale 1-10"]
+    cs & rs & rf & comb --> norm
+    norm --> grp["Group by target:<br/>low 1-3 · medium 4-6 · high ≥7"]
+
+    grp --> reg["Regression per group<br/>Feature selection + XGBoost Regressor"]
+    grp --> clf["Classification low / medium / high<br/>Feature selection + XGBoost<br/>(oversampling on training data)"]
+    reg --> m1["RMSE, MAE"]
+    clf --> m2[Accuracy]
 ```
 
 ### Data
