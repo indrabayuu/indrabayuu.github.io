@@ -239,3 +239,13 @@ $slim-sidebar-large: 220px;
 }
 
 .project-hero { width: 100%; border-radius: 0.75rem; margin-bottom: 1.25rem; }
+
+/* Cards inside page .content must not inherit Chirpy's orange link-hover underline */
+#section-page a.post-preview,
+#section-page a.post-preview:hover,
+.project-card,
+.project-card:hover {
+  border-bottom: 0 !important;
+  color: inherit !important;
+  text-decoration: none;
+}
