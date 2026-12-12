@@ -1,0 +1,48 @@
+---
+layout: page
+# Lists the posts of one section (page.category), with client-side topic filter chips.
+---
+
+{% include lang.html %}
+
+{% assign section_posts = site.posts | where_exp: 'p', 'p.categories contains page.category' %}
+{% assign topics = section_posts | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
+
+<div id="section-page">
+  {% if page.subtitle %}<p class="text-muted mb-3">{{ page.subtitle }}</p>{% endif %}
+
+  {% if topics.size > 1 %}
+    <div class="topic-chips" role="group" aria-label="Filter by topic">
+      <button type="button" class="topic-chip active" data-topic="">all</button>
+      {% for t in topics %}{% if t != '' %}<button type="button" class="topic-chip" data-topic="{{ t }}">{{ t }}</button>{% endif %}{% endfor %}
+    </div>
+  {% endif %}
+
+  <div id="post-list" class="flex-grow-1 px-xl-1">
+    {% for post in section_posts %}
+      <div class="section-item" data-tags="{{ post.tags | join: ',' }}">
+        {% include post-card.html post=post lang=lang %}
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if section_posts.size == 0 %}
+    <p class="text-muted">Nothing here yet. Check back soon.</p>
+  {% endif %}
+</div>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.topic-chip');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var topic = chip.dataset.topic;
+        chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+        document.querySelectorAll('.section-item').forEach(function (item) {
+          var tags = item.dataset.tags.split(',');
+          item.style.display = !topic || tags.indexOf(topic) !== -1 ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

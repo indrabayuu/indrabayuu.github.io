@@ -1,0 +1,10 @@
+{% comment %}
+  Soft pill for the section a post belongs to (first matching category).
+  Usage: {% include section-badge.html categories=post.categories %}
+{% endcomment %}
+{%- assign _cats = include.categories | join: ',' | downcase -%}
+{%- if _cats contains 'research' -%}
+  <span class="section-pill section-research">Research</span>
+{%- elsif _cats contains 'article' -%}
+  <span class="section-pill section-article">Article</span>
+{%- endif -%}
