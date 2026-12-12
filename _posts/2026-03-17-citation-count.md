@@ -1,7 +1,7 @@
 ---
 title: Predicting citation counts from why authors cite
 description: A paper's future citations are partly written in its own citing sentences. A citation-function model on ICLR papers reaches 98% accuracy on high, medium and low groups
-date: 2026-12-12 09:10:00 +0700
+date: 2026-03-17 14:05:33 +0700
 categories: [Research]
 tags: [nlp,xgboost,bert,scientometrics,citation,peer-review,iclr]
 media_subpath: /assets/post/citation-count

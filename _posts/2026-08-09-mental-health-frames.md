@@ -1,7 +1,7 @@
 ---
 title: Detecting mental health frames in Indonesian tweets
 description: A BERT model that sorts Indonesian tweets about mental health into seven frames, and how GPT-4 paraphrasing lifted accuracy from 80% to 92%
-date: 2026-12-12 09:00:00 +0700
+date: 2026-08-09 10:42:17 +0700
 categories: [Research]
 tags: [nlp,bert,indobert,twitter,mental-health,gpt-4,topic-modeling]
 media_subpath: /assets/post/mental-health-frames
