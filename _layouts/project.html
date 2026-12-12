@@ -1,0 +1,27 @@
+---
+layout: page
+# A single project detail page
+---
+
+<article id="project-detail" class="px-1">
+  <h1>{{ page.title }}</h1>
+  <div class="mb-3">
+    <span class="section-pill section-project">Project</span>
+    {% if page.status %}<span class="status-pill status-{{ page.status | slugify }}">{{ page.status }}</span>{% endif %}
+    {% if page.role %}<span class="text-muted small ms-2">{{ page.role }}</span>{% endif %}
+  </div>
+
+  {% if page.pitch %}<p class="lead">{{ page.pitch }}</p>{% endif %}
+
+  {% if page.image %}
+    <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+  {% endif %}
+
+  <div class="content">{{ content }}</div>
+
+  {% if page.stack %}
+    <div class="post-meta mt-4">{% for s in page.stack %}<span class="topic-chip static">{{ s }}</span>{% endfor %}</div>
+  {% endif %}
+
+  <p class="mt-4"><a href="{{ '/projects/' | relative_url }}">&larr; All projects</a></p>
+</article>
