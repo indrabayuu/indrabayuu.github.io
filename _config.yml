@@ -16,7 +16,7 @@ timezone: Asia/Jakarta
 
 title: Rizky Indrabayu # the main title
 
-tagline: Just sharing # it will display as the subtitle
+tagline: Blog # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
   A tutorial about Machine Learning, Backend Development, and Agentic AI.
