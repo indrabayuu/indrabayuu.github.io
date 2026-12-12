@@ -9,7 +9,6 @@ image:
   path: /thumbnail.jpg
   alt: The main reading room of a large library
 comments: true
-mermaid: true
 ---
 
 ## Introduction
@@ -28,27 +27,7 @@ So the task here is to predict the positive or negative sentiment of each review
 
 ## Method
 
-```mermaid
-flowchart LR
-    p[("5,156 papers<br/>ICLR 2017-2020")] --> f["Citation functions and<br/>predictors extraction"]
-    r[("5,156 peer review results<br/>(text and sentiment)")] --> a["Aspect sentiment extraction<br/>from review text"]
-    f --> d[("Final dataset for predicting<br/>review aspect sentiment")]
-    a --> d
-    d --> train[("Training data")]
-    d --> test[("Testing data")]
-
-    subgraph xgb ["XGBoost settings"]
-        direction TB
-        m1["1. Original data + Chi-square"]
-        m2["2. + Oversampling"]
-        m3["3. + Hyperparameter tuning"]
-    end
-
-    train --> ml[ML algorithm] --> model[ML model]
-    xgb -.-> ml
-    test --> model
-    model --> ev["Performance evaluation<br/>Accuracy and top-feature analysis"]
-```
+![Pipeline for predicting review aspect sentiment](diagram.png){: w="460" }
 
 ### Data
 

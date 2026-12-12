@@ -9,7 +9,6 @@ image:
   path: /thumbnail.jpg
   alt: A barred spiral galaxy photographed by Hubble
 comments: true
-mermaid: true
 ---
 
 ## Introduction
@@ -26,26 +25,7 @@ There is plenty of work on citation count prediction, mostly using metadata, alt
 
 ## Method
 
-```mermaid
-flowchart LR
-    iclr[("ICLR 2017-2020<br/>5,156 papers")] -->|keep accepted only| acc[("1,722 accepted papers")]
-    ss[Semantic Scholar API] -->|citations 1 year after publication| tgt["Target: citation count"]
-    acc --> tgt
-
-    acc --> cs["Citing sentence features<br/>(20: BERT labels by citation function)"]
-    acc --> rs["Regular sentence features<br/>(20: same labels, non-citing text)"]
-    acc --> rf["Reference-based features<br/>(24: venue / type counts of references)"]
-    cs & rs & rf --> comb["Combination<br/>(64 features)"]
-
-    tgt --> norm["Normalize to scale 1-10"]
-    cs & rs & rf & comb --> norm
-    norm --> grp["Group by target:<br/>low 1-3 · medium 4-6 · high ≥7"]
-
-    grp --> reg["Regression per group<br/>Feature selection + XGBoost Regressor"]
-    grp --> clf["Classification low / medium / high<br/>Feature selection + XGBoost<br/>(oversampling on training data)"]
-    reg --> m1["RMSE, MAE"]
-    clf --> m2[Accuracy]
-```
+![Pipeline from ICLR papers to citation count prediction](diagram.png){: w="700" }
 
 ### Data
 
