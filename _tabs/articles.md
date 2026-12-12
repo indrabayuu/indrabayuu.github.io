@@ -3,6 +3,6 @@ layout: section
 title: Articles
 category: Article
 subtitle: Explainers and how-tos.
-icon: fas fa-newspaper
+icon: fas fa-pen-nib
 order: 1
 ---

@@ -2,6 +2,6 @@
 layout: projects
 title: Projects
 subtitle: Things I've built.
-icon: fas fa-rocket
+icon: fas fa-cubes
 order: 3
 ---

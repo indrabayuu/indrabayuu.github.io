@@ -47,7 +47,7 @@ layout: default
 {% endif %}
 
 {% if paginator.page == 1 %}
-  {% assign home_projects = site.projects | sort: 'order' | slice: 0, 2 %}
+  {% assign home_projects = site.projects | sort: 'order' | slice: 0, 3 %}
   {% if home_projects.size > 0 %}
     <section id="home-projects">
       <div class="home-section-head">
@@ -60,6 +60,7 @@ layout: default
         {% endfor %}
       </div>
     </section>
+    <div class="home-divider"><h2>Posts</h2></div>
   {% endif %}
 {% endif %}
 

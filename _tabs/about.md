@@ -1,6 +1,6 @@
 ---
 # the default layout is 'page'
-icon: fas fa-user
+icon: fas fa-info-circle
 order: 4
 ---
 

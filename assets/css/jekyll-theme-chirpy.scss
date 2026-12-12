@@ -89,16 +89,12 @@ $slim-sidebar-large: 220px;
     margin-bottom: 0;
   }
 
-  .site-subtitle {
-    display: none;
-  }
-
   ul li.nav-item {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
 
     a.nav-link i {
-      margin-right: 0.7rem;
+      margin-right: 0.9rem;
     }
   }
 
@@ -283,42 +279,6 @@ $slim-sidebar-large: 220px;
   }
 }
 
-/* ---------- Sidebar icon tiles (white, rounded) ---------- */
-#sidebar ul li.nav-item a.nav-link {
-  padding-top: 0.4rem;
-  padding-bottom: 0.4rem;
-
-  i {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    width: 2rem;
-    height: 2rem;
-    font-size: 0.85rem;
-    opacity: 1;
-    border-radius: 0.65rem;
-    background: var(--card-bg);
-    color: var(--text-muted-color);
-    box-shadow: 0 0 0 1px var(--sidebar-border-color), 0 1px 3px rgb(0 0 0 / 6%);
-    transition: background 0.2s, color 0.2s, transform 0.2s;
-  }
-
-  &:hover i {
-    transform: translateY(-1px);
-  }
-}
-
-#sidebar ul li.nav-item a.nav-link[href$='/articles/'] i { color: var(--pill-article); }
-#sidebar ul li.nav-item a.nav-link[href$='/research/'] i { color: var(--pill-research); }
-#sidebar ul li.nav-item a.nav-link[href$='/projects/'] i { color: var(--pill-project); }
-
-#sidebar ul li.nav-item.active a.nav-link i,
-#sidebar ul li.nav-item.active a.nav-link[href] i {
-  background: var(--link-color);
-  color: #fff;
-  box-shadow: none;
-}
-
 /* ---------- Home: projects strip ---------- */
 #home-projects {
   margin-top: 2rem;
@@ -343,10 +303,47 @@ $slim-sidebar-large: 220px;
     }
   }
 
-  .project-cover { height: 110px; }
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .project-cover { height: 90px; }
+  .project-body { padding: 0.8rem 0.9rem 0.9rem; }
+  .project-title { font-size: 1.05rem; }
+  .project-pitch {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .project-body .post-meta { display: none; }
   .project-highlights { display: none; }
 
+  + .home-divider + #post-list,
   + #post-list {
     margin-top: 1.5rem;
+  }
+}
+
+/* Divider between the projects strip and the post list on Home */
+.home-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 2rem 0 0;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--main-border-color);
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    margin: 0;
   }
 }
