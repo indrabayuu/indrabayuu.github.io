@@ -163,6 +163,11 @@ $slim-sidebar-large: 220px;
   margin-bottom: 0.15rem;
 }
 
+.section-item:not(:last-child) {
+  /* Chirpy spaces cards via :not(:last-child) on the card itself; my wrapper makes each card an only-child */
+  margin-bottom: 1.25rem;
+}
+
 .topic-chips {
   display: flex;
   flex-wrap: wrap;
