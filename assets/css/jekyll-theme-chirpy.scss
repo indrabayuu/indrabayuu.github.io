@@ -1,0 +1,236 @@
+---
+---
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* ---------- Section colours (soft pills) ---------- */
+:root {
+  --pill-article: #2f6fed;
+  --pill-research: #7c4dcf;
+  --pill-project: #c76a1c;
+  --pill-bg-mix: 13%;
+}
+
+html[data-mode='dark'] {
+  --pill-article: #8ab4f8;
+  --pill-research: #c4a1ff;
+  --pill-project: #f2a65a;
+  --pill-bg-mix: 18%;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) {
+    --pill-article: #8ab4f8;
+    --pill-research: #c4a1ff;
+    --pill-project: #f2a65a;
+    --pill-bg-mix: 18%;
+  }
+}
+
+.section-pill,
+.status-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  margin-right: 0.35rem;
+  color: var(--pill-color);
+  background: color-mix(in srgb, var(--pill-color) var(--pill-bg-mix), transparent);
+}
+
+.section-article { --pill-color: var(--pill-article); }
+.section-research { --pill-color: var(--pill-research); }
+.section-project { --pill-color: var(--pill-project); }
+
+.status-pill {
+  --pill-color: var(--text-muted-color);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.status-pill.status-live,
+.status-pill.status-ongoing {
+  --pill-color: #1a8f4c;
+}
+
+/* ---------- Slimmer sidebar, wider content ---------- */
+$slim-sidebar: 200px;
+$slim-sidebar-large: 220px;
+
+#sidebar {
+  width: $slim-sidebar;
+
+  .profile-wrapper {
+    margin-top: 1.75rem;
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+    padding-right: 0.75rem;
+  }
+
+  #avatar {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .site-title {
+    font-size: 1.3rem;
+    margin-top: 0.85rem;
+    margin-bottom: 0;
+  }
+
+  .site-subtitle {
+    display: none;
+  }
+
+  ul li.nav-item {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+
+    a.nav-link i {
+      margin-right: 0.9rem;
+    }
+  }
+
+  .sidebar-bottom {
+    padding-left: 1.25rem;
+    padding-right: 0.5rem;
+  }
+}
+
+@media (min-width: 850px) {
+  #main-wrapper {
+    margin-left: $slim-sidebar;
+  }
+}
+
+@media (max-width: 849px) {
+  #sidebar {
+    transform: translateX(-$slim-sidebar);
+    -webkit-transform: translateX(-$slim-sidebar);
+  }
+
+  [sidebar-display] #sidebar {
+    transform: translateX(0);
+    -webkit-transform: translateX(0);
+  }
+
+  [sidebar-display] #main-wrapper {
+    transform: translateX($slim-sidebar);
+  }
+}
+
+@media (min-width: 1650px) {
+  #sidebar {
+    width: $slim-sidebar-large;
+
+    .profile-wrapper {
+      padding-left: 1.75rem;
+    }
+
+    ul li.nav-item {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .sidebar-bottom {
+      padding-left: 1.5rem;
+    }
+  }
+
+  #main-wrapper {
+    margin-left: $slim-sidebar-large;
+
+    > .container {
+      max-width: 1450px;
+    }
+  }
+}
+
+/* ---------- Pills in lists / topic chips ---------- */
+.card-body > .section-pill {
+  align-self: flex-start;
+  margin-bottom: 0.15rem;
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.topic-chip {
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--btn-border-color);
+  background: transparent;
+  color: var(--text-muted-color);
+  cursor: pointer;
+
+  &:hover,
+  &.active {
+    color: var(--link-color);
+    border-color: var(--link-color);
+    background: color-mix(in srgb, var(--link-color) 10%, transparent);
+  }
+
+  &.static {
+    cursor: default;
+    margin-right: 0.3rem;
+    &:hover { color: var(--text-muted-color); border-color: var(--btn-border-color); background: transparent; }
+  }
+}
+
+/* ---------- Projects ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 0.92; }
+}
+
+.project-cover {
+  height: 150px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pill-project) 35%, transparent), color-mix(in srgb, var(--pill-research) 35%, transparent));
+  background-size: cover;
+  background-position: center;
+}
+
+.project-body { padding: 1rem 1.1rem 1.1rem; }
+.project-title { font-size: 1.2rem; margin: 0 0 0.35rem; }
+.project-pitch { font-weight: 600; margin-bottom: 0.6rem; }
+.project-highlights {
+  padding-left: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--text-muted-color);
+  font-size: 0.9rem;
+}
+
+.project-hero { width: 100%; border-radius: 0.75rem; margin-bottom: 1.25rem; }
