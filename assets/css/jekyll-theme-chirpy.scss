@@ -328,19 +328,11 @@ $slim-sidebar-large: 220px;
   }
 }
 
-/* Divider between the projects strip and the post list on Home */
+/* Divider between the projects strip and the post list on Home: full-width line, "Posts" below it */
 .home-divider {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin: 2rem 0 0;
-
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--main-border-color);
-  }
+  margin: 2.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--btn-border-color);
 
   h2 {
     font-size: 1.1rem;
