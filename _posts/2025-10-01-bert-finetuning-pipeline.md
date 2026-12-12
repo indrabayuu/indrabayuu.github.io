@@ -2,7 +2,7 @@
 title: BERT Fine-Tuning Pipeline
 description: The easiest way to fine-tune BERT models for classification tasks.
 date: 2025-10-01 21:19:30 +0700
-categories: [Tutorial]
+categories: [Article]
 tags: [fine-tuning,bert,pipeline,python]
 media_subpath: /assets/post/bert-finetuning-pipeline
 image:

@@ -2,7 +2,7 @@
 title: What is Quantization?
 description: Explanation of quantization for Large Language Models
 date: 2025-01-25 19:18:01 +0700
-categories: [Tutorial]
+categories: [Article]
 tags: [quantization,llm]
 media_subpath: /assets/post/quantization
 image:

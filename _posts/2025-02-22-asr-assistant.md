@@ -2,7 +2,7 @@
 title: Create Your Own AI Assistant with Whisper and Llama 3.2
 description: Automatic Speech Recognition (ASR) AI assistant with Text-to-Speech (TTS) modalities
 date: 2025-02-22 19:19:30 +0700
-categories: [Tutorial]
+categories: [Article]
 tags: [asr,whisper,llm,python]
 media_subpath: /assets/post/asr-assistant
 image:

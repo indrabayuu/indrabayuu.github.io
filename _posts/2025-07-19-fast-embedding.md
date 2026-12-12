@@ -2,7 +2,7 @@
 title: Fast Embedding Inference
 description: Introduction of fast embedding inference
 date: 2025-07-19 18:19:30 +0700
-categories: [Tutorial]
+categories: [Article]
 tags: [embedding,quantization,onnx,python,rust]
 media_subpath: /assets/post/fast-embedding
 image:

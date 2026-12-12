@@ -2,7 +2,7 @@
 title: Kubernetes CI/CD with GitLab Runner and AWS ECR
 description: Learn how to set up a seamless CI/CD pipeline to build, push, and deploy your app to Kubernetes using GitLab Runner and AWS ECR private registry
 date: 2025-11-13 12:19:30 +0700
-categories: [Tutorial]
+categories: [Article]
 tags: [kubernetes,k3s,rancher,gitlab,ecr,cicd]
 media_subpath: /assets/post/kubernetes-cicd
 image:

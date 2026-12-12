@@ -2,7 +2,7 @@
 title: Build Your Own Retrieval Agent with Langchain x Langgraph
 description: Building simple RAG application using Gemini, FAISS, and Langchain
 date: 2025-01-28 20:19:30 +0700
-categories: [Tutorial]
+categories: [Article]
 tags: [rag,langchain,langgraph,python]
 media_subpath: /assets/post/retrieval-agent
 image:

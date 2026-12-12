@@ -2,7 +2,7 @@
 title: Spinning up Kubernetes with K3s and Rancher
 description: Deploy Kubernetes with K3s and Rancher as cluster management on AWS Cloud
 date: 2025-10-11 18:19:30 +0700
-categories: [Tutorial]
+categories: [Article]
 tags: [kubernetes,k3s,rancher]
 media_subpath: /assets/post/kubernetes-k3s-rancher
 image:
