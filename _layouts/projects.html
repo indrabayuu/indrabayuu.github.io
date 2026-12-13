@@ -3,7 +3,7 @@ layout: default
 # The Projects grid
 ---
 
-{% assign projects = site.projects | sort: 'order' %}
+{% assign projects = site.projects | sort: 'date' | reverse %}
 
 <article class="px-1">
 <h1 class="dynamic-title">{{ page.title }}</h1>

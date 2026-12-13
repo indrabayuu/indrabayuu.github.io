@@ -9,6 +9,7 @@ layout: page
     <span class="section-pill section-project">Project</span>
     {% if page.status %}<span class="status-pill status-{{ page.status | slugify }}">{{ page.status }}</span>{% endif %}
     {% if page.role %}<span class="text-muted small ms-2">{{ page.role }}</span>{% endif %}
+    {% if page.date %}<span class="text-muted small ms-2">{{ page.date | date: "%b %Y" }}</span>{% endif %}
   </div>
 
   {% if page.pitch %}<p class="lead">{{ page.pitch }}</p>{% endif %}

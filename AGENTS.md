@@ -83,6 +83,7 @@ layout: project
 title: Name
 pitch: One-line pitch
 status: Active               # shown as a pill
+date: 2026-01-31 10:00:00 +0700   # projects list newest first
 role: My role
 image: /assets/post/<name>/cover.jpg
 highlights: [short bullet, short bullet]

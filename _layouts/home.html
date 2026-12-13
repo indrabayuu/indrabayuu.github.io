@@ -47,7 +47,7 @@ layout: default
 {% endif %}
 
 {% if paginator.page == 1 %}
-  {% assign home_projects = site.projects | sort: 'order' | slice: 0, 3 %}
+  {% assign home_projects = site.projects | sort: 'date' | reverse | slice: 0, 3 %}
   {% if home_projects.size > 0 %}
     <section id="home-projects">
       <div class="home-section-head">
