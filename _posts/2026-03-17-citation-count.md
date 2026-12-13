@@ -7,7 +7,7 @@ tags: [nlp,xgboost,bert,scientometrics,citation,peer-review,iclr]
 media_subpath: /assets/post/citation-count
 image:
   path: /thumbnail.jpg
-  alt: A barred spiral galaxy photographed by Hubble
+  alt: The Milky Way over a night sky full of stars
 comments: true
 ---
 
