@@ -241,6 +241,15 @@ $slim-sidebar-large: 220px;
 .project-body { padding: 1rem 1.1rem 1.1rem; }
 .project-title { font-size: 1.2rem; margin: 0 0 0.35rem; }
 .project-pitch { font-weight: 600; margin-bottom: 0.6rem; }
+#home-projects .project-pitch { font-weight: 400; }
+.project-body .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  height: auto;
+  line-height: 1;
+  .topic-chip { white-space: nowrap; }
+}
 .project-highlights {
   padding-left: 1.1rem;
   margin-bottom: 0.8rem;
