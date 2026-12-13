@@ -347,3 +347,12 @@ $slim-sidebar-large: 220px;
 .posts-head + #post-list {
   margin-top: 1.25rem;
 }
+
+.content table:not(.rouge-table) {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  border-collapse: collapse;
+
+  th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--main-border-color); text-align: left; }
+  th { font-weight: 600; }
+}
