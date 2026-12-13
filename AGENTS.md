@@ -82,7 +82,7 @@ Create `_projects/<name>.md`, layout `project`:
 layout: project
 title: Name
 pitch: One-line pitch
-status: Active               # shown as a pill
+status: Active               # Active | Delivered | In progress | Archived
 date: 2026-01-31 10:00:00 +0700   # projects list newest first
 role: My role
 image: /assets/post/<name>/cover.jpg

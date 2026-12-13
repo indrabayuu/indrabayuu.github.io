@@ -59,10 +59,10 @@ html[data-mode='dark'] {
   letter-spacing: 0;
   font-weight: 500;
 }
-.status-pill.status-live,
-.status-pill.status-ongoing {
-  --pill-color: #1a8f4c;
-}
+/* Allowed statuses: Active, Delivered, In progress, Archived (default grey) */
+.status-pill.status-active { --pill-color: #1a8f4c; }
+.status-pill.status-delivered { --pill-color: #2f6fb5; }
+.status-pill.status-in-progress { --pill-color: #b7791f; }
 
 /* ---------- Slimmer sidebar, wider content ---------- */
 $slim-sidebar: 200px;
