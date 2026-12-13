@@ -2,7 +2,7 @@
 layout: project
 title: Fashion CRM
 pitch: A CRM that helps store staff remember customers, follow up on time and know who to contact when a new product arrives.
-status: Active
+status: Delivered
 date: 2026-09-15 10:00:00 +0700
 image: /assets/post/fashion-crm/cover.jpg
 role: Lead engineer

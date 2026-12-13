@@ -2,7 +2,7 @@
 layout: project
 title: Autofill Address
 pitch: A small API that turns a messy Indonesian address typed in one box into clean, structured fields.
-status: Active
+status: Delivered
 date: 2026-08-17 10:00:00 +0700
 image: /assets/post/autofill-address/cover.jpg
 role: Developer

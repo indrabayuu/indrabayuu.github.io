@@ -2,7 +2,7 @@
 layout: project
 title: Fashion Search Engine
 pitch: Hybrid search for a luxury fashion catalog, built around a SPLADE model I fine-tuned on fashion queries.
-status: Active
+status: Delivered
 date: 2026-11-02 10:00:00 +0700
 image: /assets/post/fashion-search/cover.jpg
 role: Lead engineer
