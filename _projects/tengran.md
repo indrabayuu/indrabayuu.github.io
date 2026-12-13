@@ -9,19 +9,23 @@ role: Author
 highlights:
   - Hybrid BM25 and dense search for mixed Indonesian and English queries
   - Recommendations from implicit ALS, with a popularity fallback for cold starts
-  - Runs on 2 CPU cores and 4 GiB RAM, with local storage only
+  - One process with local storage and CPU inference
 stack: [Rust, SQLite, Tantivy, USearch, OpenVINO]
 ---
 
 Most Indonesian shops and apps get search from a hosted service built for English, or they stitch together a search engine, a vector database and a Python model server. Tengran packs that into one process. It takes structured JSON over HTTP and handles mixed-language queries such as `sepatu running ringan`.
 
-The code is open source under Apache-2.0: [github.com/indrabayuu/tengran](https://github.com/indrabayuu/tengran). It is still in progress, and the current release is `v0.1.0`.
+> Open source under Apache-2.0: [github.com/indrabayuu/tengran](https://github.com/indrabayuu/tengran). It is still in progress, and the current release is `v0.1.0`.
+{: .prompt-info }
 
 ## How it fits together
 
 ![Tengran architecture](/assets/post/tengran/tengran.png){: w="700" }
 
 Documents go through a background job queue, so writes are durable and idempotent. SQLite holds the documents and events, Tantivy builds the BM25 index and USearch holds the vectors. The embedding model, Bekko a25m, runs on CPU through OpenVINO, so the box needs no GPU.
+
+> Run one server process per data directory. The first start downloads and verifies the pinned embedding model, so wait for `/health/ready` before indexing.
+{: .prompt-tip }
 
 ## Search
 
@@ -55,9 +59,13 @@ Warm hybrid search over synthetic bilingual records, measured through the HTTP A
 | 100,013 | 1 | 131 ms | 140 ms | 780 MiB |
 | 100,013 | 4 | 349 ms | 533 ms | 780 MiB |
 
-These are small runs on a shared development host, so treat them as a rough guide and not a capacity guarantee.
+> These are small runs on a shared development host. A small deployment can start with 2 CPU cores and 4 GiB RAM, but that has not been validated as a minimum. Document length, traffic, indexing and training decide what your workload needs.
+{: .prompt-warning }
 
 ## Operations
+
+> The API secret is shown once when you create the key. Save it, and keep it in your backend.
+{: .prompt-danger }
 
 API keys are scoped to a collection and to `read`, `write`, `events`, `recommend` or `admin` actions. Backup and restore are built into the CLI, and actor erasure removes a user's identity from stored events.
 

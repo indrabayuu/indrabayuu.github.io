@@ -27,10 +27,16 @@ In a luxury store, the relationship matters more than the single sale. A custome
 
 ## Business rules that shape it
 
-- A recommendation has to say why. Staff do not act on a score they cannot explain, so every positive reason is tied to something the customer actually said.
-- Search is a hint, not a record. Customer identity, purchases and permissions come from the main database, never from the search index.
+
+> A recommendation has to say why. Staff do not act on a score they cannot explain, so every positive reason is tied to something the customer actually said.
+{: .prompt-tip }
+
+> Search is a hint, not a record. Customer identity, purchases and permissions come from the main database, never from the search index.
+{: .prompt-info }
+
 - Superadmins manage stores, team accounts, audit logs, search tuning and visit options. Store workers see only the stores they are assigned to.
 - Failed background updates raise a notification and can be retried from an admin page, so a hiccup does not quietly leave data out of date.
 - The interface supports English and Indonesian.
 
-The search side of this system is described in [Fashion Search Engine](/projects/fashion-search/).
+> The search side of this system is described in [Fashion Search Engine](/projects/fashion-search/).
+{: .prompt-info }

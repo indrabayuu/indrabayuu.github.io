@@ -17,4 +17,10 @@ Checkout forms with six address fields lose customers. This service lets users p
 
 ![Autofill flow](/assets/post/autofill-address/autofill.png){: w="700" }
 
-An LLM reads the text and extracts the fields. A geocoding check then validates and completes the administrative regions, which is where Indonesian addresses usually go wrong. Phone numbers are converted to international format. The service is a single Go binary with one endpoint and a health check.
+An LLM reads the text and extracts the fields. A geocoding check then validates and completes the administrative regions, which is where Indonesian addresses usually go wrong.
+
+> LLM output is a first guess. The geocoding check validates it before the service returns anything.
+{: .prompt-warning } Phone numbers are converted to international format. The service is a single Go binary with one endpoint and a health check.
+
+> It needs an LLM API key, a geocoding API key and a MySQL database. All three are set through environment variables, so no secret lives in the code.
+{: .prompt-info }
