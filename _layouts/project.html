@@ -18,7 +18,7 @@ layout: page
     <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
   {% endif %}
 
-  <div class="content">{{ content | replace: ' w="', ' width="' }}</div>
+  <div class="content">{{ content }}</div>
 
   {% if page.stack %}
     <div class="post-meta mt-4">{% for s in page.stack %}<span class="topic-chip static">{{ s }}</span>{% endfor %}</div>

@@ -22,7 +22,7 @@ The platform gives a company's engineering teams a shared home for the things an
 
 The platform server used to call the language model itself. That made every agent feature depend on server internals, so we moved agent execution into a separate Python service and removed the model code from the server.
 
-![Agent runtime](/assets/post/ai-engineering-workspace/runtime.png){: w="600" }
+![Agent runtime](/assets/post/ai-engineering-workspace/runtime.png){: w="700" }
 
 Each run gets its own sandbox with a workspace directory. The sandbox has a network policy with a default action and allow and deny rules, so a run can only reach what its task needs. The runtime also handles admission control, so too many runs cannot start at once, and a reaper cleans up sandboxes that were left behind. The agent harness around the model covers the loop, tools, sub-agents, skills, retries and token accounting, and the model for each agent type is picked through a settings page.
 
@@ -34,7 +34,7 @@ Runs also have to survive failures on our side. The service keeps working when a
 
 The QA hub holds stories, scenarios and test cases, and groups them into cycles and regressions. Cases can be run as mobile flows, browser scripts or API flows. Reports are rendered as PDF packages.
 
-![QA loop](/assets/post/ai-engineering-workspace/qa.png){: w="300" }
+![QA loop](/assets/post/ai-engineering-workspace/qa.png){: w="500" }
 
 Agents do the repetitive part of the work. An agent writes a case from a story, validates the script, runs it and heals it when a run fails. A script only counts as official once a published run passes, so a script an agent wrote but nobody has run cannot end up in a regression suite. The desktop app exposes the QA tools to the agent over a local MCP listener, and a deny list keeps the platform's own credentials out of QA sessions.
 
