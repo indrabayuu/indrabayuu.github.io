@@ -3,8 +3,8 @@ layout: project
 title: Client Issue Monitor
 pitch: A tool that reads project chat groups, spots client issues with an LLM and tracks each one until it is resolved.
 status: Active
-date: 2026-12-15 11:00:00 +0700
-role: Developer
+date: 2026-08-10 10:00:00 +0700
+role: Lead Engineer
 highlights:
   - Issues are detected, classified and de-duplicated from live chat
   - Postgres is the only database, and it also runs the job queue

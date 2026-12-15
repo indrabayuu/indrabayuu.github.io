@@ -3,8 +3,8 @@ layout: project
 title: AI Engineering Workspace
 pitch: An internal platform where engineering teams share context with AI agents. I worked on the agent runtime and the QA hub.
 status: Active
-date: 2026-12-15 10:00:00 +0700
-role: Contributor, agent runtime and QA hub
+date: 2026-07-06 10:00:00 +0700
+role: Contributor
 highlights:
   - Agents run in their own sandbox with a network egress policy
   - Runs stream over a replayable event log, so a dropped connection loses nothing
