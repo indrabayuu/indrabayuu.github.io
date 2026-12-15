@@ -20,7 +20,7 @@ A services company runs many client projects, and most of the day-to-day convers
 
 ## How a message becomes an issue
 
-![Issue pipeline](/assets/post/client-issue-monitor/monitor.png){: w="700" }
+![Issue pipeline](/assets/post/client-issue-monitor/monitor.png){: w="440" }
 
 A message gateway passes each new chat message to the engine, which checks a shared secret and stores it. From there everything is a job in the database. An LLM works in three stages. Triage decides whether a batch of messages contains anything worth tracking. Classify gives the issue a type and a priority. Resolve decides whether a new message closes an issue that is already open. Before it creates anything, the model can search the open issues, so the same complaint raised twice in two batches ends up as one issue.
 

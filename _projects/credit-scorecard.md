@@ -24,7 +24,7 @@ The score had to be simple enough for a credit officer to understand. That ruled
 
 ## Method
 
-![Scorecard pipeline](/assets/post/credit-scorecard/scorecard.png){: w="700" }
+![Scorecard pipeline](/assets/post/credit-scorecard/scorecard.png){: w="520" }
 
 The unit of analysis is a loan cycle. A loan is eligible when it has run long enough to show how the borrower pays and has exactly one car or motorbike as collateral. The target looks at both the first months and the most recent months of repayment and takes the worse one, so a borrower who paid well and then stopped is not labelled good. The classes are good and not good.
 
