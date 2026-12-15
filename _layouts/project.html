@@ -18,10 +18,14 @@ layout: page
     <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
   {% endif %}
 
-  {% comment %}Same code block fix Chirpy applies to posts and pages, see refactor-content.html{% endcomment %}
+  {% comment %}Same code block fix Chirpy applies to posts and pages, and its table wrapper, see refactor-content.html{% endcomment %}
   {% assign _body = content
     | replace: '<div class="highlight"><pre class="highlight"><code', '<div class="highlight"><code'
-    | replace: '</code></pre></div>', '</code></div>' %}
+    | replace: '</code></pre></div>', '</code></div>'
+    | replace: '<table', '<div class="table-wrapper"><table'
+    | replace: '</table>', '</table></div>'
+    | replace: '<code><div class="table-wrapper">', '<code>'
+    | replace: '</table></div></code>', '</table></code>' %}
   <div class="content">{{ _body }}</div>
 
   {% if page.stack %}
