@@ -4,6 +4,7 @@ title: Client Issue Monitor
 pitch: A tool that reads project chat groups, spots client issues with an LLM and tracks each one until it is resolved.
 status: Active
 date: 2026-08-10 10:00:00 +0700
+image: /assets/post/client-issue-monitor/cover.jpg
 role: Lead Engineer
 highlights:
   - Issues are detected, classified and de-duplicated from live chat

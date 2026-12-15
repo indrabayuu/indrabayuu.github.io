@@ -4,6 +4,7 @@ title: Vehicle-Loan Credit Scorecard
 pitch: Credit risk scorecards for vehicle-backed loans at a regional lender, trained and deployed end to end on Altair RapidMiner.
 status: Delivered
 date: 2026-12-01 10:00:00 +0700
+image: /assets/post/credit-scorecard/cover.jpg
 role: Lead Engineer
 highlights:
   - Separate scorecards per data source and vehicle type

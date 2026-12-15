@@ -4,6 +4,7 @@ title: AI Engineering Workspace
 pitch: An internal platform where engineering teams share context with AI agents. I worked on the agent runtime and the QA hub.
 status: Active
 date: 2026-07-06 10:00:00 +0700
+image: /assets/post/ai-engineering-workspace/cover.jpg
 role: Contributor
 highlights:
   - Agents run in their own sandbox with a network egress policy
