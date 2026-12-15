@@ -18,8 +18,7 @@ layout: page
     <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
   {% endif %}
 
-  {% include lang.html %}
-  <div class="content">{% include refactor-content.html content=content lang=lang %}</div>
+  <div class="content">{{ content | replace: ' w="', ' width="' }}</div>
 
   {% if page.stack %}
     <div class="post-meta mt-4">{% for s in page.stack %}<span class="topic-chip static">{{ s }}</span>{% endfor %}</div>
