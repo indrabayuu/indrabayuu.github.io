@@ -96,7 +96,7 @@ stack: [Python, Rust]
 - Conventional Commits, terse, imperative, subject at most 50 chars: `feat(research): add paper write-up`, `fix(ci): ...`, `style:`, `docs:`, `chore:`.
 - Body only when the why is not obvious.
 - Commit in logical batches. Push only when asked.
-- Branch is `main`. Pushing triggers build, htmlproofer and deploy.
+- Branch is `main`. Pushing triggers build, htmlproofer and deploy. A push that changes no files (for example a force-push after rewriting author emails) skips the workflow, and the branch-based Pages build then publishes the raw files. Re-run `Build and Deploy` manually to recover.
 
 ## Rules
 
