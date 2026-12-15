@@ -18,7 +18,11 @@ layout: page
     <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
   {% endif %}
 
-  <div class="content">{{ content }}</div>
+  {% comment %}Same code block fix Chirpy applies to posts and pages, see refactor-content.html{% endcomment %}
+  {% assign _body = content
+    | replace: '<div class="highlight"><pre class="highlight"><code', '<div class="highlight"><code'
+    | replace: '</code></pre></div>', '</code></div>' %}
+  <div class="content">{{ _body }}</div>
 
   {% if page.stack %}
     <div class="post-meta mt-4">{% for s in page.stack %}<span class="topic-chip static">{{ s }}</span>{% endfor %}</div>

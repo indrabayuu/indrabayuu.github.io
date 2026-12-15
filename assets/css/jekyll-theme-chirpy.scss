@@ -356,3 +356,7 @@ $slim-sidebar-large: 220px;
   th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--main-border-color); text-align: left; }
   th { font-weight: 600; }
 }
+
+#project-detail .highlight {
+  overflow-x: auto;
+}
